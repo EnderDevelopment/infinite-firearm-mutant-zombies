@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "machg:giant_zombie_medium",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["zombie", "monster", "mob"] },
+      "minecraft:health": { "value": 120, "max": 120 },
+      "minecraft:movement": { "value": 0.2 },
+      "minecraft:collision_box": { "width": 1.6, "height": 3.9 },
+      "minecraft:scale": { "value": 3.0 },
+      "minecraft:attack": { "damage": 10 },
+      "minecraft:knockback_resistance": { "value": 0.95 },
+      "minecraft:loot": { "table": "loot_tables/entities/zombie.json" },
+      "minecraft:behavior.melee_attack": {
+        "priority": 3,
+        "speed_multiplier": 1.0
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 2,
+        "must_see": true,
+        "entity_types": [
+          { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 32 }
+        ]
+      },
+      "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 1.0 },
+      "minecraft:behavior.look_at_player": { "priority": 7, "look_distance": 8 },
+      "minecraft:behavior.hurt_by_target": { "priority": 1 },
+      "minecraft:despawn": { "despawn_from_distance": {} },
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true }
+    },
+    "events": {}
+  }
+}
